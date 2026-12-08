@@ -72,9 +72,20 @@ class AsrOptions:
     """The run options only the ASR benchmarks take."""
 
     fallback_percentage: int = 0
+    sample_id: str | None = None
+    sample_repeats: int = 1
 
 
 def add_asr_arguments(group: argparse._ArgumentGroup) -> None:
+    group.add_argument(
+        "--sample-id", default=None, help="Select one dataset sample by ID."
+    )
+    group.add_argument(
+        "--sample-repeats",
+        type=int,
+        default=1,
+        help="Number of copies of the selected sample; requires --sample-id when greater than one.",
+    )
     group.add_argument(
         "--fallback-percentage",
         type=int,
