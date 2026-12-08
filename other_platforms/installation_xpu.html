@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.2.0" />
-    <meta name="docbuild:last-update" content="Nov 20, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 08, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -310,6 +310,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/tencent.html">Tencent</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/auk.html">AuK</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/hy_simulmt.html">Hy-SimulMT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/musetalk.html">MuseTalk</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/zyphra.html">Zyphra</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -331,6 +332,15 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/fireredteam.html">FireRedTeam</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/firered_tts3.html">FireRedTTS3</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/higurashi_ai.html">Higurashi AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/haru.html">Haru</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/other.html">Other</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/ellsa2.html">ELLSA 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/miburi.html">MIBURI</a></li>
 </ul>
 </details></li>
 </ul>
@@ -364,6 +374,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/reference_encode_service.html">Reference Encode Service</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/profiler.html">Request-level profiler</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/qwen3_asr_concurrency_profile.html">Qwen3-ASR High-Concurrency Benchmark and Bottleneck Profile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/qwen3_asr_dflash_benchmarks.html">Qwen3-ASR DFlash Benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/full_duplex_guide.html">Full-Duplex Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/tts_bench.html">TTS benchmark runbook</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/tts_model_integration.html">TTS Model Integration</a></li>
@@ -619,20 +630,32 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fun-asr-nano-speech-to-text-single-xpu">Fun-ASR-Nano (speech-to-text, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nemotron-3-5-asr-speech-to-text-single-xpu">Nemotron 3.5 ASR (speech-to-text, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ming-3-0-asr-tiny-speech-to-text-single-xpu">Ming-3.0-ASR-Tiny (speech-to-text, single XPU)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ark-asr-3b-speech-to-text-single-xpu">ARK-ASR-3B (speech-to-text, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hy-simulmt-speech-translation-multi-xpu-tensor-parallel">Hy-SimulMT (speech translation, multi-XPU tensor parallel)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nemotron-transcribe-speech-to-text-multi-xpu-tensor-parallel">Nemotron Transcribe (speech-to-text, multi-XPU tensor parallel)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nemotron-3-diarization-speaker-diarization-single-xpu">Nemotron 3 Diarization (speaker diarization, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#qwen3-tts-text-to-speech-single-xpu">Qwen3-TTS (text-to-speech, single XPU)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#higgs-audio-v3-text-to-speech-single-xpu">Higgs Audio v3 (text-to-speech, single XPU)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ming-3-0-tts-text-to-speech-single-xpu">Ming-3.0-TTS (text-to-speech, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#auk-speech-generation-and-editing-single-xpu">AuK (speech generation and editing, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fun-cosyvoice3-text-to-speech-single-xpu">Fun-CosyVoice3 (text-to-speech, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dots-tts-text-to-speech-single-xpu">dots.tts (text-to-speech, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zonos2-moe-tts-single-xpu">Zonos2 (MoE TTS, single XPU)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zonos3-text-to-speech-single-xpu">Zonos3 (text-to-speech, single XPU)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#haru-full-duplex-speech-to-speech-single-xpu">Haru (full-duplex speech-to-speech, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#personaplex-speech-to-speech-single-xpu">PersonaPlex (speech-to-speech, single XPU)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#miburi-speech-to-speech-with-body-motion-single-xpu">MIBURI (speech-to-speech with body motion, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nemotron-voicechat-speech-to-speech-two-xpus">Nemotron VoiceChat (speech-to-speech, two XPUs)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#audar-tts-v1-turbo-arabic-tts-with-voice-cloning-single-xpu">Audar-TTS-V1 Turbo (Arabic TTS with voice cloning, single XPU)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fireredtts3-continuous-latent-tts-with-voice-cloning-single-xpu">FireRedTTS3 (continuous-latent TTS with voice cloning, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#qwen3-omni-30b-a3b-moe-multi-xpu-tensor-parallel">Qwen3-Omni (30B-A3B MoE, multi-XPU tensor parallel)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#minicpm-o-4-5-omni-chat-and-speech-single-xpu">MiniCPM-o 4.5 (omni chat and speech, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#minimax-music-3-text-to-music-two-xpus">MiniMax Music 3 (text-to-music, two XPUs)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#yue2-text-to-music-single-xpu">YuE2 (text-to-music, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ming-omni-omni-chat-and-speech-one-or-two-xpus">Ming-Omni (omni chat and speech, one or two XPUs)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ming-omni-tts-16-8b-a3b-moe-two-xpus">Ming-Omni-TTS (16.8B-A3B MoE, two XPUs)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ming-3-0-audio-tiny-transcription-audio-chat-and-speech-two-xpus">Ming-3.0-audio-tiny (transcription, audio chat and speech, two XPUs)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#speculative-decoding-dflash-and-dspark-drafts">Speculative decoding (DFlash and DSpark drafts)</a></li>
 </ul>
 </li>
 </ul>
@@ -695,8 +718,8 @@ environment so it can read the project’s license metadata.</p>
 </div>
 <p>Pick extras with <code class="docutils literal notranslate"><span class="pre">--extras</span></code> (comma-separated). <code class="docutils literal notranslate"><span class="pre">[eval]</span></code> adds SeedTTS/WER tools
 and tests; <code class="docutils literal notranslate"><span class="pre">[all]</span></code> is an alias. See <a class="reference internal" href="#fun-cosyvoice3-text-to-speech-single-xpu"><span class="std std-ref">Fun-CosyVoice3</span></a>,
-<a class="reference internal" href="#zonos2-moe-tts-single-xpu"><span class="std std-ref">Zonos2</span></a>, and <a class="reference internal" href="#audar-tts-v1-turbo-arabic-tts-with-voice-cloning-single-xpu"><span class="std std-ref">Audar-TTS</span></a>
-for their optional dependencies.</p>
+<a class="reference internal" href="#zonos2-moe-tts-single-xpu"><span class="std std-ref">Zonos2</span></a>, <a class="reference internal" href="#audar-tts-v1-turbo-arabic-tts-with-voice-cloning-single-xpu"><span class="std std-ref">Audar-TTS</span></a>,
+and <a class="reference internal" href="#haru-full-duplex-speech-to-speech-single-xpu"><span class="std std-ref">Haru</span></a> for their optional dependencies.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scripts/xpu/install_xpu.sh<span class="w"> </span>--extras<span class="w"> </span><span class="nb">eval</span><span class="w">           </span><span class="c1"># core + SeedTTS/WER eval + tests</span>
 scripts/xpu/install_xpu.sh<span class="w"> </span>--extras<span class="w"> </span>all<span class="w">            </span><span class="c1"># alias for eval</span>
 </pre></div>
@@ -844,6 +867,25 @@ eager, so a transcript is never at stake.</p>
 <p>See the <a class="reference internal" href="../cookbook/ming3_asr.html"><span class="std std-doc">Ming-3.0-ASR cookbook</span></a> for request parameters.</p>
 <p><strong>Expected result:</strong> The JSON response contains <code class="docutils literal notranslate"><span class="pre">how</span> <span class="pre">many</span> <span class="pre">cars</span> <span class="pre">are</span> <span class="pre">there</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">picture</span></code> under <code class="docutils literal notranslate"><span class="pre">text</span></code>.</p>
 </section>
+<section id="ark-asr-3b-speech-to-text-single-xpu">
+<h3>ARK-ASR-3B (speech-to-text, single XPU)<a class="headerlink" href="#ark-asr-3b-speech-to-text-single-xpu" title="Link to this heading">#</a></h3>
+<p>Serves on the stock defaults. The audio encoder captures its graphs at startup on XPU as on CUDA; pass <code class="docutils literal notranslate"><span class="pre">--asr.factory.enable_encoder_cuda_graph</span> <span class="pre">false</span></code> to run it eager.</p>
+<p><strong>Launch</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>AutoArk-AI/ARK-ASR-3B<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p><strong>Request</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/v1/audio/transcriptions<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s2">"file=@tests/data/query_to_cars.wav"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s2">"model=AutoArk-AI/ARK-ASR-3B"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s2">"language=en"</span><span class="w"> </span>-F<span class="w"> </span><span class="s2">"response_format=json"</span>
+</pre></div>
+</div>
+<p>See the <a class="reference internal" href="../cookbook/arkasr.html"><span class="std std-doc">ARK-ASR cookbook</span></a> for request parameters.</p>
+<p><strong>Expected result:</strong> The JSON response contains the transcription in <code class="docutils literal notranslate"><span class="pre">text</span></code>.</p>
+</section>
 <section id="hy-simulmt-speech-translation-multi-xpu-tensor-parallel">
 <h3>Hy-SimulMT (speech translation, multi-XPU tensor parallel)<a class="headerlink" href="#hy-simulmt-speech-translation-multi-xpu-tensor-parallel" title="Link to this heading">#</a></h3>
 <p>The 57 GiB of bf16 weights do not fit one 24 GB card, so the single-card configuration in the <a class="reference internal" href="../cookbook/hy_simulmt.html"><span class="std std-doc">cookbook</span></a> needs tensor parallelism here. Four cards are the minimum: each rank then holds 14.37 GiB of weights and <code class="docutils literal notranslate"><span class="pre">--mem-fraction-static</span> <span class="pre">0.75</span></code> leaves room for a 3.56 GiB KV cache (155321 tokens), measured on Arc Pro B60.</p>
@@ -867,6 +909,44 @@ curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>
 </div>
 <p>Decode graphs capture on XPU for this model and stay on by default, as on CUDA. On the four-rank layout above the tensor-parallel all-reduce is recorded in that capture, checked by replaying a captured all-reduce against its eager result on every rank. That measurement does not carry to wider layouts: the oneCCL 2022.1.1 which <code class="docutils literal notranslate"><span class="pre">torch==2.14.0+xpu</span></code> pins has been seen elsewhere to drop a captured collective without raising, which a decode graph then replays as a no-op, so re-check that before raising <code class="docutils literal notranslate"><span class="pre">--asr.tp_size</span></code> and pass <code class="docutils literal notranslate"><span class="pre">--asr.engine.disable_cuda_graph</span> <span class="pre">true</span></code> if it does not hold.</p>
 <p><strong>Expected result:</strong> The JSON response contains the translated text in <code class="docutils literal notranslate"><span class="pre">text</span></code>.</p>
+</section>
+<section id="nemotron-transcribe-speech-to-text-multi-xpu-tensor-parallel">
+<h3>Nemotron Transcribe (speech-to-text, multi-XPU tensor parallel)<a class="headerlink" href="#nemotron-transcribe-speech-to-text-multi-xpu-tensor-parallel" title="Link to this heading">#</a></h3>
+<p>The 62.9 GiB bf16 checkpoint does not fit one 24 GB card, so the single-GPU configuration in the <a class="reference internal" href="../cookbook/nemotron_transcribe.html"><span class="std std-doc">cookbook</span></a> needs tensor parallelism here. Four cards are the minimum: each rank then holds 16.11 GiB of weights, which includes its own copy of the audio perception encoder, and <code class="docutils literal notranslate"><span class="pre">--mem-fraction-static</span> <span class="pre">0.75</span></code> leaves room for the 0.74 GiB mamba cache and a 1.08 GiB KV cache (378101 tokens), measured on Arc Pro B60. Without that fraction the stage refuses to start with “Loaded weights leave no GPU memory for the KV cache”.</p>
+<p><strong>Launch</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>/path/to/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--asr.tp_size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--asr.gpu<span class="w"> </span><span class="s2">"[0, 1, 2, 3]"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mem-fraction-static<span class="w"> </span><span class="m">0</span>.75<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p><strong>Request</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/v1/audio/transcriptions<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s2">"file=@tests/data/query_to_cars.wav"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s2">"model=/path/to/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s2">"response_format=json"</span>
+</pre></div>
+</div>
+<p>Decode graphs capture on XPU for this model and stay on by default, as on CUDA; the four ranks capture batch sizes 1 to 64 in 14 seconds. The pre-LM audio encoder stays off above one rank, because admission waits on each rank’s own encode and the ranks would otherwise admit a request in different steps; each rank encodes inside the forward instead, so a four-rank server encodes the same waveform four times. The audio embedding cache then holds 512 MiB per rank, enough for the longest accepted upload, because the forward would otherwise re-encode the whole upload on every prefill chunk; <code class="docutils literal notranslate"><span class="pre">--asr.factory.mm_embedding_cache_size_bytes</span></code> sets another budget and 0 turns the cache off.</p>
+<p>Triton compiles and tunes the decoder’s mamba kernels on the first requests, which costs 108 to 232 seconds on an idle host and is not a hang. Those results live in <code class="docutils literal notranslate"><span class="pre">~/.cache/sglang/triton</span></code>, so once it is populated a server reaches its steady-state latency within a few requests. Exclude the first requests of a fresh cache from any measurement.</p>
+<p><strong>Expected result:</strong> The JSON response contains <code class="docutils literal notranslate"><span class="pre">How</span> <span class="pre">many</span> <span class="pre">cars</span> <span class="pre">are</span> <span class="pre">there</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">picture?</span></code> under <code class="docutils literal notranslate"><span class="pre">text</span></code>.</p>
+</section>
+<section id="nemotron-3-diarization-speaker-diarization-single-xpu">
+<h3>Nemotron 3 Diarization (speaker diarization, single XPU)<a class="headerlink" href="#nemotron-3-diarization-speaker-diarization-single-xpu" title="Link to this heading">#</a></h3>
+<p>The Sortformer model serves on the stock defaults, in FP32 as on CUDA.</p>
+<p><strong>Launch</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>nvidia/Nemotron-3-Diarization<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p><strong>Request</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-s<span class="w"> </span>http://localhost:8000/v1/audio/diarizations<span class="w"> </span>-F<span class="w"> </span><span class="s2">"file=@conversation.wav"</span>
+</pre></div>
+</div>
+<p>See the <a class="reference internal" href="../cookbook/nemotron_diarization.html"><span class="std std-doc">Nemotron 3 Diarization cookbook</span></a> for the inference profiles and the live WebSocket route.</p>
+<p><strong>Expected result:</strong> The JSON response contains <code class="docutils literal notranslate"><span class="pre">duration</span></code> and the speaker intervals in <code class="docutils literal notranslate"><span class="pre">segments</span></code>.</p>
 </section>
 <section id="qwen3-tts-text-to-speech-single-xpu">
 <h3>Qwen3-TTS (text-to-speech, single XPU)<a class="headerlink" href="#qwen3-tts-text-to-speech-single-xpu" title="Link to this heading">#</a></h3>
@@ -954,6 +1034,45 @@ startup:</p>
 </div>
 <p>An explicit stage value wins over the pipeline default. See the platform-neutral
 defaults in <a class="reference internal" href="../cookbook/qwen3_tts.html"><span class="std std-doc">docs/cookbook/qwen3_tts.md</span></a>.</p>
+</section>
+<section id="higgs-audio-v3-text-to-speech-single-xpu">
+<h3>Higgs Audio v3 (text-to-speech, single XPU)<a class="headerlink" href="#higgs-audio-v3-text-to-speech-single-xpu" title="Link to this heading">#</a></h3>
+<p>Serves on the stock defaults. The codec decodes eagerly on XPU, where graph replay barely beats eager decode.</p>
+<p><strong>Launch</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>bosonai/higgs-audio-v3-tts-4b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--allowed-local-media-path<span class="w"> </span>docs/_static/audio<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p><strong>Request</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/v1/audio/speech<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"model":"bosonai/higgs-audio-v3-tts-4b","voice":"default","input":"Hello from Intel XPU."}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>out.wav
+</pre></div>
+</div>
+<p>See the <a class="reference internal" href="../cookbook/higgs_tts.html"><span class="std std-doc">Higgs cookbook</span></a> for voice cloning, streaming and inline control tokens.</p>
+<p><strong>Expected result:</strong> Play <code class="docutils literal notranslate"><span class="pre">out.wav</span></code> to hear the input.</p>
+</section>
+<section id="ming-3-0-tts-text-to-speech-single-xpu">
+<span id="ming-30-tts-text-to-speech-single-xpu"></span><h3>Ming-3.0-TTS (text-to-speech, single XPU)<a class="headerlink" href="#ming-3-0-tts-text-to-speech-single-xpu" title="Link to this heading">#</a></h3>
+<p>Both checkpoints serve on the stock defaults, one card each. Replace the model path with <code class="docutils literal notranslate"><span class="pre">inclusionAI/Ming-3.0-tts-0.5B</span></code> for the dense checkpoint.</p>
+<p><strong>Launch</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>inclusionAI/Ming-3.0-tts-tiny<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p><strong>Request</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/v1/audio/speech<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"model":"inclusionAI/Ming-3.0-tts-tiny","input":"Get the trust fund to the bank early.",</span>
+<span class="s1">       "response_format":"wav","seed":123}'</span><span class="w"> </span>-o<span class="w"> </span>out.wav
+</pre></div>
+</div>
+<p>See the <a class="reference internal" href="../cookbook/ming3_tts.html"><span class="std std-doc">Ming-3.0-TTS cookbook</span></a> for voice cloning and streaming.</p>
+<p><strong>Expected result:</strong> Play <code class="docutils literal notranslate"><span class="pre">out.wav</span></code> to hear the input.</p>
 </section>
 <section id="auk-speech-generation-and-editing-single-xpu">
 <h3>AuK (speech generation and editing, single XPU)<a class="headerlink" href="#auk-speech-generation-and-editing-single-xpu" title="Link to this heading">#</a></h3>
@@ -1122,6 +1241,60 @@ is all that is needed:</p>
 graphs stay on by default. All three are applied automatically.</p>
 <p><strong>Expected result:</strong> Play <code class="docutils literal notranslate"><span class="pre">out.wav</span></code> to hear the input in the reference voice.</p>
 </section>
+<section id="zonos3-text-to-speech-single-xpu">
+<h3>Zonos3 (text-to-speech, single XPU)<a class="headerlink" href="#zonos3-text-to-speech-single-xpu" title="Link to this heading">#</a></h3>
+<p>Zonos3 needs no model-specific dependencies. <code class="docutils literal notranslate"><span class="pre">params.json</span></code> auto-selects the
+architecture, so <code class="docutils literal notranslate"><span class="pre">--model-path</span></code> is all that is needed.</p>
+<p><strong>Launch</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span>--model-path<span class="w"> </span>Zyphra/ZONOS3-Mini<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p><strong>Request</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/v1/audio/speech<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"input":"Hello from Intel XPU."}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>out.wav
+</pre></div>
+</div>
+<p>Reference audio is optional and needs no transcript; add <code class="docutils literal notranslate"><span class="pre">references</span></code> as in
+<a class="reference internal" href="#zonos2-moe-tts-single-xpu"><span class="std std-ref">Zonos2</span></a> to clone a voice. The codec’s trunk graphs
+are captured before serving, which adds about 20 s to startup on one Arc Pro B60
+and is applied automatically.</p>
+<p><strong>Expected result:</strong> Play <code class="docutils literal notranslate"><span class="pre">out.wav</span></code> to hear the generated 44.1 kHz mono audio.</p>
+</section>
+<section id="haru-full-duplex-speech-to-speech-single-xpu">
+<h3>Haru (full-duplex speech-to-speech, single XPU)<a class="headerlink" href="#haru-full-duplex-speech-to-speech-single-xpu" title="Link to this heading">#</a></h3>
+<p>Haru needs the <code class="docutils literal notranslate"><span class="pre">[haru]</span></code> extra (<code class="docutils literal notranslate"><span class="pre">haru-speech==0.1.1</span></code>). Install it through the helper above, not
+with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">&quot;.[haru]&quot;</span></code>, which would resolve the CUDA project file. Only Haru-4B is
+validated on XPU; Haru-122B-A10B-Preview needs about 247 GB of weights. On XPU the stage pins
+<code class="docutils literal notranslate"><span class="pre">mem_fraction_static</span></code> to 0.85, because a 24 GB card cannot hold SGLang’s automatic activation
+reserve. Leave <code class="docutils literal notranslate"><span class="pre">--codec_backend</span></code> at <code class="docutils literal notranslate"><span class="pre">auto</span></code>, which picks the torch codec here: <code class="docutils literal notranslate"><span class="pre">triton</span></code> replays
+CUDA graphs, so off CUDA the stage fails at startup. A long character card is bounded by the
+session-open deadline rather than by memory — an 8k-character card prefills in about 6 s, while
+a 28k-character card overruns the fixed 30 s session-open deadline, which no flag raises, and
+the session closes with <code class="docutils literal notranslate"><span class="pre">session_open_timeout</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scripts/xpu/install_xpu.sh<span class="w"> </span>--extras<span class="w"> </span>haru
+</pre></div>
+</div>
+<p><strong>Launch</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>higurashi-ai/Haru-4B<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enable-realtime<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p><strong>Request</strong></p>
+<p>Haru serves <code class="docutils literal notranslate"><span class="pre">/v1/realtime</span></code> only, so check readiness and then drive the session over the
+WebSocket as in the <a class="reference internal" href="../cookbook/haru.html#connect-over-v1-realtime"><span class="std std-ref">Haru cookbook</span></a>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-fS<span class="w"> </span>http://localhost:8000/v1/realtime/capabilities
+curl<span class="w"> </span>-fS<span class="w"> </span>http://localhost:8000/health
+</pre></div>
+</div>
+<p><strong>Expected result:</strong> <code class="docutils literal notranslate"><span class="pre">capabilities</span></code> reports <code class="docutils literal notranslate"><span class="pre">&quot;native_full_duplex&quot;:true</span></code>, and <code class="docutils literal notranslate"><span class="pre">/health</span></code> turns
+<code class="docutils literal notranslate"><span class="pre">healthy</span></code> once warmup finishes. A session then answers each 3,200-sample 24 kHz PCM16 caller
+frame with one frame of its own, about 60 ms per frame on one Arc Pro B60 against the 133 ms
+budget. Two concurrent sessions fit on one Arc Pro B60 when launched with <code class="docutils literal notranslate"><span class="pre">--max_sessions</span> <span class="pre">2</span></code>; a third is then refused with HTTP 503. The default limit is one session.</p>
+</section>
 <section id="personaplex-speech-to-speech-single-xpu">
 <h3>PersonaPlex (speech-to-speech, single XPU)<a class="headerlink" href="#personaplex-speech-to-speech-single-xpu" title="Link to this heading">#</a></h3>
 <p>Follow the <a class="reference internal" href="../cookbook/personaplex.html#prerequisites"><span class="std std-ref">PersonaPlex prerequisites</span></a>
@@ -1139,6 +1312,25 @@ validated on one 24 GB Intel Arc Pro B60 with
 </pre></div>
 </div>
 <p><strong>Expected result:</strong> Play <code class="docutils literal notranslate"><span class="pre">reply.wav</span></code> to hear the model’s spoken reply.</p>
+</section>
+<section id="miburi-speech-to-speech-with-body-motion-single-xpu">
+<h3>MIBURI (speech-to-speech with body motion, single XPU)<a class="headerlink" href="#miburi-speech-to-speech-with-body-motion-single-xpu" title="Link to this heading">#</a></h3>
+<p>Follow the <a class="reference internal" href="../cookbook/miburi.html#prerequisites"><span class="std std-ref">MIBURI prerequisites</span></a> to accept the checkpoint licenses and download <code class="docutils literal notranslate"><span class="pre">m-hamza-mughal/miburi-release-checkpoints</span></code> and the <code class="docutils literal notranslate"><span class="pre">kyutai/moshiko-pytorch-bf16</span></code> speech backbone. MIBURI needs no XPU-specific configuration beyond the speech stage’s memory budget, and its gesture frame captures an XPU graph on the stock defaults. Speech and gesture share one card, as on CUDA.</p>
+<p>The speech backbone’s weights took 14.57 GiB of a 23.91 GiB Arc Pro B60, so the budget the stage shares with a PersonaPlex session, <code class="docutils literal notranslate"><span class="pre">mem_fraction_static</span></code> 0.3, leaves nothing for the KV cache and the stage refuses to start with “Loaded weights leave no GPU memory for the KV cache … Raise –mem-fraction-static above 0.610”. Raise it on the command line, as the PersonaPlex launch above does; 0.70 is the value this card was validated with, not an XPU-wide default, and a card of another size needs its own.</p>
+<p><strong>Launch</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>sglang_omni.cli<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>m-hamza-mughal/miburi-release-checkpoints<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enable-realtime<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--lm.engine.mem_fraction_static<span class="w"> </span><span class="m">0</span>.70
+</pre></div>
+</div>
+<p>The option is a stage path, so it is spelled with dots and underscores. The dash form <code class="docutils literal notranslate"><span class="pre">--lm.engine.mem-fraction-static</span></code> becomes a free-form <code class="docutils literal notranslate"><span class="pre">mem-fraction-static</span></code> engine key, rides into the stage’s <code class="docutils literal notranslate"><span class="pre">server_args_overrides</span></code>, and SGLang’s <code class="docutils literal notranslate"><span class="pre">ServerArgs</span></code> refuses it with <code class="docutils literal notranslate"><span class="pre">TypeError:</span> <span class="pre">Unexpected</span> <span class="pre">keyword</span> <span class="pre">argument</span> <span class="pre">'mem-fraction-static'</span></code> before any weights load.</p>
+<p><strong>Request</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-fS<span class="w"> </span>http://127.0.0.1:8000/v1/realtime/capabilities
+</pre></div>
+</div>
+<p><strong>Expected result:</strong> The response contains <code class="docutils literal notranslate"><span class="pre">&quot;plugin_output_ports&quot;:[{&quot;modality&quot;:&quot;motion&quot;,&quot;format&quot;:&quot;smplx_motion&quot;,&quot;params&quot;:{&quot;fps&quot;:25}}]</span></code>, and the realtime playground in the <a class="reference internal" href="../cookbook/miburi.html#talk-to-miburi"><span class="std std-ref">cookbook</span></a> draws the body. At 0.70 the card held the 14.57 GiB of weights and a 4437-token KV cache (K and V 1.08 GB each), and the gesture stage added 0.86 GiB of weights, 0.91 GiB reserved once its frame graph is captured; the server was ready 37 to 45 s after launch over three starts.</p>
+<p>Streaming a 10 s recording through <code class="docutils literal notranslate"><span class="pre">benchmarks/eval/miburi_gesture_session.py</span></code> returned a motion chunk on every one of its 126 reply frames and 252 SMPL-X frames of 271 features against 10.08 s of reply audio, exactly 25 fps, on each of three starts. The conversation does not yet keep up with its own clock on this card: the speech LM decodes eagerly, because PersonaPlex captures its decode graph on CUDA only, and the longest gap between consecutive reply frames was 382 to 408 ms over those starts against the 80 ms the frame clock allows, so the client’s units were refused and resent until the session caught up. Treat MIBURI on XPU as usable for offline motion generation rather than live conversation until that decode graph lands.</p>
 </section>
 <section id="nemotron-voicechat-speech-to-speech-two-xpus">
 <h3>Nemotron VoiceChat (speech-to-speech, two XPUs)<a class="headerlink" href="#nemotron-voicechat-speech-to-speech-two-xpus" title="Link to this heading">#</a></h3>
@@ -1195,6 +1387,35 @@ pip<span class="w"> </span>install<span class="w"> </span>--no-deps<span class="
 </pre></div>
 </div>
 <p><strong>Expected result:</strong> Play <code class="docutils literal notranslate"><span class="pre">out.wav</span></code> to hear the synthesized Arabic speech.</p>
+</section>
+<section id="fireredtts3-continuous-latent-tts-with-voice-cloning-single-xpu">
+<h3>FireRedTTS3 (continuous-latent TTS with voice cloning, single XPU)<a class="headerlink" href="#fireredtts3-continuous-latent-tts-with-voice-cloning-single-xpu" title="Link to this heading">#</a></h3>
+<p>FireRedTTS3 needs no extra packages on XPU. The Base checkpoint’s talker holds 4.72 GB of bf16 weights, so the <code class="docutils literal notranslate"><span class="pre">mem_fraction_static:</span> <span class="pre">0.20</span></code> in <a class="reference download internal" download="" href="../_downloads/b5362470531b3a2a9f1bbdaf1130cfed/firered_tts3_base.yaml"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">examples/configs/firered_tts3_base.yaml</span></code></span></a> leaves nothing for the KV cache on a 24 GB card and the stage refuses to start with “Loaded weights leave no GPU memory for the KV cache”. <code class="docutils literal notranslate"><span class="pre">--talker.engine.mem_fraction_static</span> <span class="pre">0.45</span></code> gives a 51843-token KV cache and still leaves 11.96 GB for the RedAE decoder, CAM++ and the flow graphs, measured on Arc Pro B60.</p>
+<p><strong>Launch</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>FireRedTeam/FireRedTTS3-Base-HF<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-name<span class="w"> </span>FireRedTTS3-Base<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--config<span class="w"> </span>examples/configs/firered_tts3_base.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--talker.engine.mem_fraction_static<span class="w"> </span><span class="m">0</span>.45<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--allowed-local-media-path<span class="w"> </span>docs/_static/audio<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p><strong>Request</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/v1/audio/speech<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"model":"FireRedTTS3-Base",</span>
+<span class="s1">       "input":"欢迎使用点点语音合成系统，这是一段零样本音色克隆测试。",</span>
+<span class="s1">       "language":"Chinese",</span>
+<span class="s1">       "references":[{"audio_path":"docs/_static/audio/ref_voice.wav",</span>
+<span class="s1">                      "text":"It was the night before my birthday. Hooray! It’s almost here! It may not be a holiday, but it’s the best day of the year."}],</span>
+<span class="s1">       "seed":42}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>out.wav
+</pre></div>
+</div>
+<p>The Euler flow loop is captured through the XPU graph backend, which is what makes the model usable here: without it the DiT runs eager and one fixed request measures RTF 1.49-1.77, against 0.36-0.38 with the graphs. Startup captures the five batch buckets in 33-43 s on a warm torch-inductor cache and 96 s on a cold one. The two compiled-flow caches behind <code class="docutils literal notranslate"><span class="pre">FIRERED_TTS3_PRECOMPUTE_TIME</span></code> and <code class="docutils literal notranslate"><span class="pre">FIREREDTTS3_CONV_LAYOUT</span></code> are CUDA-specific and stay off here, so their environment variables have no effect on XPU.</p>
+<p>Unlike the CUDA path, a fixed <code class="docutils literal notranslate"><span class="pre">seed</span></code> is not bit-exact on XPU. The fp32 GEMMs whose K or N is 3072 — the DiT’s feed-forward shapes — are not bit-reproducible run to run on this stack (up to 3.8e-5), and the stop head amplifies that into a different patch count, so two identical requests produce different audio of slightly different length. Only the Base checkpoint has been served here; the Instruct and Speaker variants are untested on XPU.</p>
+<p><strong>Expected result:</strong> Play <code class="docutils literal notranslate"><span class="pre">out.wav</span></code> to hear the input text in the reference voice.</p>
 </section>
 <section id="qwen3-omni-30b-a3b-moe-multi-xpu-tensor-parallel">
 <h3>Qwen3-Omni (30B-A3B MoE, multi-XPU tensor parallel)<a class="headerlink" href="#qwen3-omni-30b-a3b-moe-multi-xpu-tensor-parallel" title="Link to this heading">#</a></h3>
@@ -1275,6 +1496,29 @@ audio input, and voice cloning.</p>
 </div>
 <p><strong>Expected result:</strong> Play <code class="docutils literal notranslate"><span class="pre">rock_1.wav</span></code> to hear the generated music.</p>
 </section>
+<section id="yue2-text-to-music-single-xpu">
+<h3>YuE2 (text-to-music, single XPU)<a class="headerlink" href="#yue2-text-to-music-single-xpu" title="Link to this heading">#</a></h3>
+<p>The AR stage runs the bf16 transformer on the SGLang engine with decode graphs, which capture on XPU and stay on by default, as on CUDA. Cross-process weight sharing reduces a tensor to an IPC handle only on CUDA, so here the acoustic stage loads its own copy of the AR weights instead: both stages together hold about 21 GB of a 24 GB card, so give the model an otherwise-idle card, move the acoustic stage to a second one with <code class="docutils literal notranslate"><span class="pre">--yue2_acoustic.gpu</span> <span class="pre">1</span></code>, or shrink the 65,536-token KV cache with <code class="docutils literal notranslate"><span class="pre">--yue2_ar.engine.max_total_tokens</span></code>. The acoustic stage’s <code class="docutils literal notranslate"><span class="pre">fused_kernels</span></code> option needs sgl-kernel’s CUDA kernels and stays off; <code class="docutils literal notranslate"><span class="pre">fuse_projections</span></code> works.</p>
+<p><strong>Launch</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span>--model-path<span class="w"> </span>m-a-p/YuE2-3B<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p><strong>Request</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/v1/audio/speech<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">    "model": "m-a-p/YuE2-3B",</span>
+<span class="s1">    "input": "[Verse]\nMorning light is shining through\nEvery road leads back to you",</span>
+<span class="s1">    "instructions": "Gentle acoustic pop, warm female vocals, piano and guitar",</span>
+<span class="s1">    "seed": 42,</span>
+<span class="s1">    "max_new_tokens": 1500</span>
+<span class="s1">  }'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>song.wav
+</pre></div>
+</div>
+<p><strong>Expected result:</strong> Play <code class="docutils literal notranslate"><span class="pre">song.wav</span></code> to hear the generated song.</p>
+<p>A seed repeats a take byte for byte on one server here, over 12 repeats at the regression suite’s parameters and 14 at a 256-token budget, where one repeat returned a different take of the same length and did not reproduce in 13 further attempts across three cards (<a class="reference external" href="https://github.com/sgl-project/sglang-omni/issues/4576">#4576</a>).</p>
+</section>
 <section id="ming-omni-omni-chat-and-speech-one-or-two-xpus">
 <h3>Ming-Omni (omni chat and speech, one or two XPUs)<a class="headerlink" href="#ming-omni-omni-chat-and-speech-one-or-two-xpus" title="Link to this heading">#</a></h3>
 <p>Ming-flash-omni-2.0’s thinker holds 194 GiB of bf16 weights, so on 24 GB cards it runs TP=1 with
@@ -1344,19 +1588,109 @@ sgl-omni<span class="w"> </span>serve<span class="w"> </span>--model-path<span c
 <p>The config’s AudioVAE streaming graph runs eager on XPU, since oneMKL’s FFT cannot be recorded
 in a graph.</p>
 <p><strong>Expected result:</strong> Play <code class="docutils literal notranslate"><span class="pre">out.wav</span></code> to hear the synthesized sentence.</p>
+</section>
+<section id="ming-3-0-audio-tiny-transcription-audio-chat-and-speech-two-xpus">
+<span id="ming-30-audio-tiny-transcription-audio-chat-and-speech-two-xpus"></span><h3>Ming-3.0-audio-tiny (transcription, audio chat and speech, two XPUs)<a class="headerlink" href="#ming-3-0-audio-tiny-transcription-audio-chat-and-speech-two-xpus" title="Link to this heading">#</a></h3>
+<p>The two-device layout of the <a class="reference internal" href="../cookbook/ming3_audio.html"><span class="std std-doc">Ming-3.0-audio cookbook</span></a> resolves unchanged: audio encoder on GPU 0, thinker tensor-parallel across both cards, speech decoder on GPU 1. Lower the thinker’s memory fraction to 0.80, because at the default the first request runs out of device memory on a 24 GB card.</p>
+<p>Ming-3.0-audio-flash is untested on XPU: its 238.8 GiB thinker needs more device memory than the cards this was measured on hold.</p>
+<p>Download the checkpoint into a local directory first, and serve from the same working directory, because the stages read the model path as a directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hf<span class="w"> </span>download<span class="w"> </span>inclusionAI/Ming-3.0-audio-tiny<span class="w"> </span>--local-dir<span class="w"> </span>inclusionAI/Ming-3.0-audio-tiny
+</pre></div>
+</div>
+<p><strong>Launch</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>inclusionAI/Ming-3.0-audio-tiny<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--thinker.tp_size<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--thinker.engine.mem_fraction_static<span class="w"> </span><span class="m">0</span>.80<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p><strong>Request</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/v1/audio/transcriptions<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s2">"file=@tests/data/query_to_cars.wav"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s2">"model=inclusionAI/Ming-3.0-audio-tiny"</span>
+</pre></div>
+</div>
+<p><strong>Expected result:</strong> The JSON response contains the transcription in <code class="docutils literal notranslate"><span class="pre">text</span></code>.</p>
 <p>Health check for any of the above: <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">http://localhost:8000/v1/models</span></code>.</p>
 <blockquote>
 <div><p><strong>Expected on XPU:</strong> <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">import</span> <span class="pre">mooncake</span></code> / <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">import</span> <span class="pre">nixl</span></code> warnings are harmless
 — those CUDA-only transfer backends are omitted; tensors move through the <code class="docutils literal notranslate"><span class="pre">shm</span></code> relay instead.</p>
 </div></blockquote>
 <blockquote>
-<div><p>Support status: <strong>Qwen3-ASR, Whisper ASR, Fun-ASR-Nano, Nemotron 3.5 ASR, MOSS-Transcribe-Diarize, Qwen3-TTS, Fun-CosyVoice3, Zonos2,
-Audar-TTS, Qwen3-Omni, MiniMax Music 3, MiniCPM-o, Ming-Omni, Ming-Omni-TTS, Nemotron VoiceChat, PersonaPlex, AuK/AuK-Flash and dots.tts all serve end-to-end on Intel XPU</strong>
-(Qwen3-ASR, Whisper ASR, Fun-ASR-Nano, Nemotron 3.5 ASR, MOSS-Transcribe-Diarize, Qwen3-TTS, Fun-CosyVoice3, Audar-TTS, MiniCPM-o, PersonaPlex, AuK/AuK-Flash and dots.tts single-card;
-Zonos2 single-card with decode graphs; MiniMax Music 3, Ming-Omni-TTS and Nemotron VoiceChat need two cards;
+<div><p>Support status: <strong>Qwen3-ASR, Whisper ASR, Fun-ASR-Nano, Nemotron 3.5 ASR, MOSS-Transcribe-Diarize, ARK-ASR-3B, Nemotron Transcribe, Ming-3.0-ASR-Tiny, Nemotron 3 Diarization (Sortformer), Hy-SimulMT, Qwen3-TTS, Fun-CosyVoice3, Zonos2, Zonos3,
+Audar-TTS, Higgs Audio v3, Ming-3.0-TTS, FireRedTTS3, Qwen3-Omni, MiniMax Music 3, YuE2, MiniCPM-o, Ming-Omni, Ming-Omni-TTS, Ming-3.0-audio-tiny, Nemotron VoiceChat, PersonaPlex, AuK/AuK-Flash, dots.tts and Cosmos3 Nano all serve end-to-end on Intel XPU</strong>
+(Qwen3-ASR, Whisper ASR, Fun-ASR-Nano, Nemotron 3.5 ASR, MOSS-Transcribe-Diarize, ARK-ASR-3B, Ming-3.0-ASR-Tiny, Nemotron 3 Diarization, Qwen3-TTS, Fun-CosyVoice3, Audar-TTS, Higgs Audio v3, Ming-3.0-TTS, FireRedTTS3, MiniCPM-o, PersonaPlex, AuK/AuK-Flash, dots.tts and YuE2 single-card;
+Zonos2 and Zonos3 single-card with decode graphs; MiniMax Music 3, Ming-Omni-TTS, Ming-3.0-audio-tiny and Nemotron VoiceChat need two cards;
+Cosmos3 Nano one card per stage, per its <a class="reference internal" href="../cookbook/cosmos3_nano.html#intel-xpu"><span class="std std-ref">cookbook</span></a>;
 Ming-Omni chat single-card and speech two-card, with the thinker offloaded to host memory;
-Qwen3-Omni thinker across 8 cards with tensor parallelism).</p>
+Hy-SimulMT and Nemotron Transcribe across 4 cards and the Qwen3-Omni thinker across 8 cards with tensor parallelism).</p>
 </div></blockquote>
+</section>
+<section id="speculative-decoding-dflash-and-dspark-drafts">
+<h3>Speculative decoding (DFlash and DSpark drafts)<a class="headerlink" href="#speculative-decoding-dflash-and-dspark-drafts" title="Link to this heading">#</a></h3>
+<p>On Intel XPU, <code class="docutils literal notranslate"><span class="pre">sgl-omni</span> <span class="pre">serve</span></code> adds a model’s published draft by default only where the draft was faster than plain decoding on Arc Pro B60 at low concurrency and never more than 4% slower up to the stage’s default concurrency cap (64 for Qwen3-ASR-1.7B, 32 for Fun-CosyVoice3): Qwen3-ASR-1.7B (DFlash) and Fun-CosyVoice3 (DSpark). The default applies when the model is served by its Hugging Face id, such as <code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-ASR-1.7B</span></code>, or a Hugging Face cache snapshot of it. A checkpoint in a local directory, as in the Qwen3-ASR launch above, serves plain decoding unless the draft is named, as in the opt-in example below. To serve either model without its draft, add <code class="docutils literal notranslate"><span class="pre">--asr.engine.disable_speculative_decoding</span> <span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">--tts_engine.engine.disable_speculative_decoding</span> <span class="pre">true</span></code>. On a 24 GB card the Qwen3-ASR-1.7B draft takes 21% of the KV pool (79,997 tokens against 101,272) plus a 1.5 GB draft pool; Fun-CosyVoice3 sizes its pool by its 32-request cap, so its draft costs no KV capacity.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Draft</p></th>
+<th class="head"><p>On XPU</p></th>
+<th class="head"><p>Draft over plain decoding, Arc Pro B60</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Qwen3-ASR-1.7B</p></td>
+<td><p>DFlash</p></td>
+<td><p>default</p></td>
+<td><p>1.45-1.53x requests/s at 1 concurrent, 1.14-1.33x at 8, 1.01-1.08x at 32, 0.97x at 64; WER unchanged</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fun-CosyVoice3</p></td>
+<td><p>DSpark</p></td>
+<td><p>default</p></td>
+<td><p>13-21% lower latency at 1 concurrent, 0.98-1.13x requests/s at 8, 1.09-1.12x at 16, 1.03-1.04x at 32; WER unchanged</p></td>
+</tr>
+<tr class="row-even"><td><p>Qwen3-ASR-0.6B</p></td>
+<td><p>DFlash</p></td>
+<td><p>opt-in</p></td>
+<td><p>0.89-1.02x requests/s at 1 concurrent, 0.97-1.00x at 8, 0.65-0.75x at 32 and 64</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fun-ASR-Nano</p></td>
+<td><p>DFlash</p></td>
+<td><p>opt-in</p></td>
+<td><p>1.34-1.36x requests/s at 1 concurrent, 0.99-1.05x at 8, 0.65-0.80x at 32 and 64</p></td>
+</tr>
+<tr class="row-even"><td><p>MOSS-Transcribe-Diarize</p></td>
+<td><p>DFlash</p></td>
+<td><p>opt-in</p></td>
+<td><p>1.49-1.51x requests/s at 1 concurrent, 0.74-0.75x at 8, 0.43-0.51x at 32 and 64</p></td>
+</tr>
+<tr class="row-odd"><td><p>MOSS-Transcribe-Diarize, <code class="docutils literal notranslate"><span class="pre">-dflash2</span></code> draft</p></td>
+<td><p>DFlash</p></td>
+<td><p>opt-in</p></td>
+<td><p>1.39-1.50x requests/s at 1 concurrent, 0.76-0.77x at 8, 0.53-0.55x at 32; WER unchanged</p></td>
+</tr>
+<tr class="row-even"><td><p>MiniCPM-o 4.5 thinker</p></td>
+<td><p>DSpark</p></td>
+<td><p>opt-in</p></td>
+<td><p>1.60-1.67x tokens/s at 1 concurrent, 1.08x at 4, 0.45-0.47x at 16</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The small-target drafts lose under load because the B60 becomes compute-bound: every request verifies a whole block, and the rejected tokens cost more than plain decoding’s one token. Opt in when a stage serves few concurrent requests, for example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span>--model-path<span class="w"> </span>FunAudioLLM/Fun-ASR-Nano-2512-hf<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--asr.engine.speculative_algorithm<span class="w"> </span>DFLASH<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--asr.engine.speculative_draft_model_path<span class="w"> </span>wilsonzheng0327/Fun-ASR-Nano-dflash<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p>Under a draft on XPU:</p>
+<ul class="simple">
+<li><p>Every draft stage decodes synchronously. The server logs a line only when it overrides a stage that asked for async decode. Speculative overlap, the default on CUDA, served Qwen3-ASR-1.7B 12% slower at 32 concurrent requests on B60.</p></li>
+<li><p>DFlash drafts without a candidate selector, and EAGLE-family, STANDALONE and NGRAM drafts, verify greedily on XPU. A request that samples (<code class="docutils literal notranslate"><span class="pre">temperature</span></code> above 0 with <code class="docutils literal notranslate"><span class="pre">top_k</span></code> other than 1) and asks for more than one token, so its tokens go through a draft verify, returns HTTP 400 naming <code class="docutils literal notranslate"><span class="pre">temperature</span></code> and Intel XPU rather than decoding greedily. A one-token request samples its token in the target prefill and is served. Serve without the draft to sample longer outputs. DSpark drafts, and DFlash drafts with a candidate selector such as MOSS-Transcribe-Diarize’s <code class="docutils literal notranslate"><span class="pre">-dflash2</span></code>, sample as on CUDA.</p></li>
+<li><p>For Qwen3-ASR, Fun-ASR-Nano and MOSS-Transcribe-Diarize, <code class="docutils literal notranslate"><span class="pre">repetition_penalty</span></code> is applied in the DFlash verify, as on CUDA. The MiniCPM-o thinker’s DSpark draft refuses it on XPU with HTTP 400.</p></li>
+</ul>
+<p>The table lists every draft run on XPU. Two drafts are refused there: Whisper’s STANDALONE draft and ARK-ASR-3B’s DFlash draft, which still requires CUDA. Ming-3.0-ASR-Tiny’s DSpark draft does not fit a 24 GB card beside the model. The other registered drafts have not been run on XPU: the Qwen3-Omni thinker’s DFlash and EAGLE3 drafts, the MiniCPM-o talker’s DSpark draft, Ming-3.0-audio-flash’s DFlash draft, the older <code class="docutils literal notranslate"><span class="pre">yuekai/cosyvoice3_llm_dspark</span></code> Fun-CosyVoice3 draft and the NEXTN drafts.</p>
 </section>
 </section>
 </section>
@@ -1422,20 +1756,32 @@ Qwen3-Omni thinker across 8 cards with tensor parallelism).</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fun-asr-nano-speech-to-text-single-xpu">Fun-ASR-Nano (speech-to-text, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nemotron-3-5-asr-speech-to-text-single-xpu">Nemotron 3.5 ASR (speech-to-text, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ming-3-0-asr-tiny-speech-to-text-single-xpu">Ming-3.0-ASR-Tiny (speech-to-text, single XPU)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ark-asr-3b-speech-to-text-single-xpu">ARK-ASR-3B (speech-to-text, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hy-simulmt-speech-translation-multi-xpu-tensor-parallel">Hy-SimulMT (speech translation, multi-XPU tensor parallel)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nemotron-transcribe-speech-to-text-multi-xpu-tensor-parallel">Nemotron Transcribe (speech-to-text, multi-XPU tensor parallel)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nemotron-3-diarization-speaker-diarization-single-xpu">Nemotron 3 Diarization (speaker diarization, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#qwen3-tts-text-to-speech-single-xpu">Qwen3-TTS (text-to-speech, single XPU)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#higgs-audio-v3-text-to-speech-single-xpu">Higgs Audio v3 (text-to-speech, single XPU)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ming-3-0-tts-text-to-speech-single-xpu">Ming-3.0-TTS (text-to-speech, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#auk-speech-generation-and-editing-single-xpu">AuK (speech generation and editing, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fun-cosyvoice3-text-to-speech-single-xpu">Fun-CosyVoice3 (text-to-speech, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dots-tts-text-to-speech-single-xpu">dots.tts (text-to-speech, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zonos2-moe-tts-single-xpu">Zonos2 (MoE TTS, single XPU)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zonos3-text-to-speech-single-xpu">Zonos3 (text-to-speech, single XPU)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#haru-full-duplex-speech-to-speech-single-xpu">Haru (full-duplex speech-to-speech, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#personaplex-speech-to-speech-single-xpu">PersonaPlex (speech-to-speech, single XPU)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#miburi-speech-to-speech-with-body-motion-single-xpu">MIBURI (speech-to-speech with body motion, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nemotron-voicechat-speech-to-speech-two-xpus">Nemotron VoiceChat (speech-to-speech, two XPUs)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#audar-tts-v1-turbo-arabic-tts-with-voice-cloning-single-xpu">Audar-TTS-V1 Turbo (Arabic TTS with voice cloning, single XPU)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fireredtts3-continuous-latent-tts-with-voice-cloning-single-xpu">FireRedTTS3 (continuous-latent TTS with voice cloning, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#qwen3-omni-30b-a3b-moe-multi-xpu-tensor-parallel">Qwen3-Omni (30B-A3B MoE, multi-XPU tensor parallel)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#minicpm-o-4-5-omni-chat-and-speech-single-xpu">MiniCPM-o 4.5 (omni chat and speech, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#minimax-music-3-text-to-music-two-xpus">MiniMax Music 3 (text-to-music, two XPUs)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#yue2-text-to-music-single-xpu">YuE2 (text-to-music, single XPU)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ming-omni-omni-chat-and-speech-one-or-two-xpus">Ming-Omni (omni chat and speech, one or two XPUs)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ming-omni-tts-16-8b-a3b-moe-two-xpus">Ming-Omni-TTS (16.8B-A3B MoE, two XPUs)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ming-3-0-audio-tiny-transcription-audio-chat-and-speech-two-xpus">Ming-3.0-audio-tiny (transcription, audio chat and speech, two XPUs)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#speculative-decoding-dflash-and-dspark-drafts">Speculative decoding (DFlash and DSpark drafts)</a></li>
 </ul>
 </li>
 </ul>
@@ -1471,7 +1817,7 @@ By SGLang-Omni Team
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 20, 2026.
+  Last updated on Dec 08, 2026.
   <br/>
 </p>
   </div>
