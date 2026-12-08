@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+from dataclasses import replace
 from urllib.parse import urlsplit
 
 import aiohttp
@@ -94,6 +95,10 @@ class AsrTask:
             raise ValueError(
                 f"{benchmark.id} takes no --request-rate or --max-tokens yet; the transcribe-diarize benchmarks do"
             )
+        elif options.asr.sample_repeats < 1:
+            raise ValueError("--sample-repeats must be greater than zero")
+        elif options.asr.sample_id is None and options.asr.sample_repeats != 1:
+            raise ValueError("--sample-repeats requires --sample-id")
         elif language is None:
             raise ValueError(f"{benchmark.id} needs --language")
         elif language not in ASR_LANGUAGES:
@@ -112,7 +117,9 @@ class AsrTask:
         unique = options.inputs == "unique"
         dataset_id = source
         # note (wilsonzheng0327): a cold run warms up on the first later row whose clip the timed pass never sends, so it loads every row to find one.
-        needs_extra = options.cache == "cold" and options.max_samples is not None
+        needs_extra = options.cache == "cold" and (
+            options.max_samples is not None or options.asr.sample_id is not None
+        )
         limit = None if needs_extra else options.max_samples
 
         if spec.loader == "seedtts":
@@ -159,19 +166,44 @@ class AsrTask:
             selected = first_row_per_audio(selected)[:limit]
         else:
             pass
+        samples = selected[: options.max_samples] if needs_extra else selected
+        if options.asr.sample_id is not None:
+            matching_samples = [
+                sample
+                for sample in samples
+                if sample.sample_id == options.asr.sample_id
+            ]
+            if len(matching_samples) != 1:
+                raise ValueError(
+                    f"--sample-id {options.asr.sample_id!r} matched {len(matching_samples)} samples; expected exactly one"
+                )
+            else:
+                pass
+            selected_sample = matching_samples[0]
+            if options.asr.sample_repeats == 1:
+                samples = [selected_sample]
+            else:
+                samples = [
+                    replace(
+                        selected_sample,
+                        sample_id=f"{selected_sample.sample_id}#repeat-{repeat_index:04d}",
+                    )
+                    for repeat_index in range(1, options.asr.sample_repeats + 1)
+                ]
+        else:
+            pass
         if needs_extra:
-            samples = selected[: options.max_samples]
             measured_audio = {sample.ref_audio for sample in samples}
             extra_sample = next(
                 (
                     sample
-                    for sample in selected[options.max_samples :]
+                    for sample in selected
                     if sample.ref_audio not in measured_audio
                 ),
                 None,
             )
         else:
-            samples, extra_sample = selected, None
+            extra_sample = None
         return LoadedSamples(
             samples=samples,
             unique_count=len({sample.ref_audio for sample in samples}),

@@ -13,6 +13,10 @@ run measures a running server, or with --serve-config one it starts itself, and 
     # Each distinct clip once, after one untimed pass that fills the server's caches:
     python -m benchmarks run asr/seedtts-zh --inputs unique --cache warm --stream
 
+    # Repeat one dataset sample at concurrency 4:
+    python -m benchmarks run asr/seedtts-en --sample-id common_voice_en_36558935-common_voice_en_36558813 \\
+        --sample-repeats 100 --concurrency 4 --repeats 1
+
     # Every load and repeat against a freshly started server:
     python -m benchmarks run asr/seedtts-en --serve-config examples/configs/qwen3_asr.yaml \\
         --max-samples 200 --cache cold --concurrency 1,16
