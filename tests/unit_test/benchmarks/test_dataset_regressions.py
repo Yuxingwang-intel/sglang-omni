@@ -15,11 +15,16 @@ import pytest
 import soundfile as sf
 
 from benchmarks.benchmarker import run as benchmark_run
-from benchmarks.benchmarker.options import RunOptions, add_run_arguments
+from benchmarks.benchmarker.options import (
+    RunOptions,
+    add_run_arguments,
+    run_options_from_arguments,
+)
 from benchmarks.benchmarker.registry import BENCHMARKS
 from benchmarks.benchmarker.task import Benchmark, LoadedSamples
 from benchmarks.dataset import asr_longform, prepare, seedtts, stt_benchmark
 from benchmarks.tasks import asr, asr_benchmark
+from benchmarks.tasks.asr import AsrOptions
 from benchmarks.tasks.asr_benchmark import AsrTask
 
 
@@ -189,6 +194,88 @@ def test_load_seedtts_samples_unique_audio_counts_clips_in_meta_lst(
     )
 
     assert [sample.sample_id for sample in samples] == ["a-1", "b-1"]
+
+
+def test_asr_selects_and_repeats_sample(tmp_path: Path) -> None:
+    meta_path = tmp_path / "meta.lst"
+    meta_path.write_text(
+        "sample-0|ref-0|a.wav|target-0\nsample-1|ref-1|b.wav|target-1\n"
+    )
+    options = RunOptions(
+        dataset_source=str(meta_path),
+        asr=AsrOptions(sample_id="sample-1", sample_repeats=3),
+    )
+
+    loaded = load_samples(BENCHMARKS["asr/seedtts-en"], options)
+
+    assert [sample.sample_id for sample in loaded.samples] == [
+        "sample-1#repeat-0001",
+        "sample-1#repeat-0002",
+        "sample-1#repeat-0003",
+    ]
+    assert {sample.ref_audio for sample in loaded.samples} == {str(tmp_path / "b.wav")}
+    assert loaded.unique_count == 1
+
+
+@pytest.mark.parametrize(
+    ("sample_id", "sample_repeats", "error"),
+    [
+        ("missing", 1, "matched 0 samples"),
+        (None, 2, "requires --sample-id"),
+        ("sample-0", 0, "greater than zero"),
+    ],
+)
+def test_asr_rejects_invalid_sample_selection(
+    tmp_path: Path, sample_id: str | None, sample_repeats: int, error: str
+) -> None:
+    meta_path = tmp_path / "meta.lst"
+    meta_path.write_text("sample-0|ref|a.wav|target\n")
+    options = RunOptions(
+        dataset_source=str(meta_path),
+        asr=AsrOptions(sample_id=sample_id, sample_repeats=sample_repeats),
+    )
+
+    with pytest.raises(ValueError, match=error):
+        load_samples(BENCHMARKS["asr/seedtts-en"], options)
+
+
+def test_asr_parses_sample_selection_options() -> None:
+    parser = argparse.ArgumentParser()
+    add_run_arguments(parser)
+    options = run_options_from_arguments(
+        parser.parse_args(["--sample-id", "sample-1", "--sample-repeats", "3"])
+    )
+
+    assert options.asr.sample_id == "sample-1"
+    assert options.asr.sample_repeats == 3
+
+
+def test_asr_rejects_duplicate_sample_ids(tmp_path: Path) -> None:
+    meta_path = tmp_path / "meta.lst"
+    meta_path.write_text("same|ref|a.wav|target\nsame|ref|b.wav|target\n")
+    options = RunOptions(
+        dataset_source=str(meta_path), asr=AsrOptions(sample_id="same")
+    )
+
+    with pytest.raises(ValueError, match="matched 2 samples"):
+        load_samples(BENCHMARKS["asr/seedtts-en"], options)
+
+
+def test_asr_sample_selection_cold_warmup_uses_different_audio(tmp_path: Path) -> None:
+    meta_path = tmp_path / "meta.lst"
+    meta_path.write_text(
+        "sample-0|ref-0|a.wav|target-0\nsample-1|ref-1|b.wav|target-1\n"
+    )
+    options = RunOptions(
+        dataset_source=str(meta_path),
+        cache="cold",
+        asr=AsrOptions(sample_id="sample-1", sample_repeats=3),
+    )
+
+    loaded = load_samples(BENCHMARKS["asr/seedtts-en"], options)
+
+    assert loaded.extra_sample is not None
+    assert loaded.extra_sample.sample_id == "sample-0"
 
 
 def test_evaluation_input_fingerprint_tracks_audio_content(tmp_path: Path) -> None:

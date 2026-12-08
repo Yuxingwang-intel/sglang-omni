@@ -27,9 +27,14 @@ class TranscribeDiarizeTask:
     def check(self, benchmark: Benchmark, options: RunOptions) -> None:
         if options.subset is not None or options.revision is not None:
             raise ValueError(f"{benchmark.id} takes no --subset or --revision")
-        elif options.inputs is not None or options.asr.fallback_percentage:
+        elif (
+            options.inputs is not None
+            or options.asr.fallback_percentage
+            or options.asr.sample_id is not None
+            or options.asr.sample_repeats != 1
+        ):
             raise ValueError(
-                f"{benchmark.id} takes no --inputs or --fallback-percentage: every row is its own clip, and its request has no fallback"
+                f"{benchmark.id} takes no --inputs, --fallback-percentage, --sample-id or --sample-repeats"
             )
         else:
             pass
