@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 import torch
 import torch.nn.functional as F
 from sglang.srt.layers.amx_utils import PackWeightMethod
+from sglang.srt.layers.conv import Conv1dLayer
 from sglang.srt.layers.logits_processor import LogitsProcessor, LogitsProcessorOutput
 from sglang.srt.layers.quantization.base_config import QuantizationConfig
 from sglang.srt.layers.radix_attention import RadixAttention
@@ -26,6 +27,7 @@ from sglang.srt.model_executor.forward_context import get_attn_backend
 from sglang.srt.model_loader.weight_utils import default_weight_loader
 from sglang.srt.utils.common import use_intel_amx_backend
 from sglang.srt.utils import async_h2d
+from sglang.srt.utils import cpu_has_amx_support
 from torch import nn
 from transformers import WhisperConfig
 from transformers.activations import ACT2FN
@@ -220,13 +222,13 @@ class WhisperEncoder(nn.Module):
     def __init__(self, config: WhisperConfig) -> None:
         super().__init__()
         self.config = config
-        self.conv1 = nn.Conv1d(
+        self.conv1 = Conv1dLayer(
             config.num_mel_bins,
             config.d_model,
             kernel_size=3,
             padding=1,
         )
-        self.conv2 = nn.Conv1d(
+        self.conv2 = Conv1dLayer(
             config.d_model,
             config.d_model,
             kernel_size=3,
@@ -461,6 +463,8 @@ class WhisperDecoderModel(nn.Module):
         for module in self.modules():
             if isinstance(module, WhisperAMXLinear):
                 module.pack_amx_weights()
+            elif isinstance(module, Conv1dLayer) and hasattr(module, "quant_method"):
+                module.quant_method.process_weights_after_loading(module)
             else:
                 pass
 
