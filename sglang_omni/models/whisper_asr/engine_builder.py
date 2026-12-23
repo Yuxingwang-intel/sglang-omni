@@ -195,7 +195,6 @@ class WhisperASREngineBuilder(AsrEngineBuilder[WhisperASRRequestData]):
     model_name = "Whisper ASR"
     model_arch_override = "WhisperForConditionalGeneration"
     supports_breakable_prefill_cuda_graph = True
-    supports_cpu_graph = True
 
     def __init__(
         self,
@@ -582,11 +581,7 @@ class WhisperASREngineBuilder(AsrEngineBuilder[WhisperASRRequestData]):
             "chunked_prefill_size": 0,
             "sampling_backend": "pytorch",
             "dtype": dtype,
-            "cuda_graph_backend_prefill": (
-                CudaGraphBackend.DISABLED
-                if current_platform.is_cpu()
-                else CudaGraphBackend.BREAKABLE
-            ),
+            "cuda_graph_backend_prefill": CudaGraphBackend.BREAKABLE,
         }
         attention_backend = current_platform.get_encoder_decoder_attention_backend()
         if attention_backend is not None:

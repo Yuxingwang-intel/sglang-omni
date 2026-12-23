@@ -121,7 +121,6 @@ class SGLangGenerationEngineBuilder(ABC, Generic[RequestDataT]):
     # CUDA graph contract; a deployment override cannot enable it otherwise.
     supports_breakable_prefill_cuda_graph: bool = False
     supports_full_prefill_cuda_graph: bool = False
-    supports_cpu_graph: bool = False
 
     def uses_cpu(self) -> bool:
         return self.device is not None and torch.device(self.device).type == "cpu"
@@ -171,7 +170,7 @@ class SGLangGenerationEngineBuilder(ABC, Generic[RequestDataT]):
 
         self.pre_infra_setup(checkpoint_dir)
 
-        if platforms.current_platform.is_cpu() and not self.supports_cpu_graph:
+        if platforms.current_platform.is_cpu():
             # A stage default asking for a graph would otherwise fail inside
             # capture rather than at configuration time.
             server_args_overrides = dict(server_args_overrides or {})

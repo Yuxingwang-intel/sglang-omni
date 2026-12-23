@@ -18,9 +18,6 @@ from sglang_omni.models.whisper_asr.sglang_model import (
 )
 from sglang_omni.platforms.cpu import CPUOmniPlatform
 from sglang_omni.platforms.cuda import CUDAOmniPlatform
-from sglang_omni.scheduling.generation_batch_policy import (
-    build_generation_batch_overrides,
-)
 
 
 def whisper_builder() -> WhisperASREngineBuilder:
@@ -63,26 +60,8 @@ def test_whisper_cpu_disables_compile_and_async_decode(
 
     defaults = builder.generation_defaults(dtype="float16")
     assert "attention_backend" not in defaults
-    assert defaults["disable_cuda_graph"] is False
     assert defaults["enable_torch_compile"] is False
-    assert defaults["cuda_graph_backend_prefill"] == "disabled"
     assert builder.extra_scheduler_kwargs()["enable_async_decode"] is False
-
-
-def test_whisper_cpu_decode_graph_can_be_enabled(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    monkeypatch.setattr(engine_builder, "current_platform", CPUOmniPlatform())
-    builder = whisper_builder()
-
-    overrides = build_generation_batch_overrides(
-        **builder.generation_defaults(dtype="bfloat16"),
-        server_args_overrides={"enable_torch_compile": True},
-    )
-
-    assert overrides["disable_cuda_graph"] is False
-    assert overrides["enable_torch_compile"] is True
-    assert overrides["cuda_graph_backend_prefill"] == "disabled"
 
 
 @pytest.mark.parametrize(

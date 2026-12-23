@@ -7,8 +7,6 @@ from types import SimpleNamespace
 
 import pytest
 import torch
-import torch.nn.functional as F
-from sglang.srt.model_executor.forward_batch_info import ForwardMode
 from transformers import WhisperConfig
 
 from sglang_omni.models.whisper_asr import sglang_model
@@ -41,52 +39,6 @@ def test_whisper_model_exposes_decoder_body() -> None:
 
     assert model.layers is model.decoder.layers
     assert "input_embeds" in inspect.signature(model.forward).parameters
-
-
-@torch.no_grad()
-def test_whisper_cpu_decode_compiled_graph_reads_updated_cross_attention(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    class Attention(torch.nn.Module):
-        def __init__(self) -> None:
-            super().__init__()
-            self.register_buffer("cached_states", torch.randn(1, 2, 4))
-
-        def forward(self, query, key, value, forward_batch):
-            return query + self.cached_states
-
-    class Logits(torch.nn.Module):
-        def forward(self, input_ids, hidden_states, lm_head, forward_batch):
-            return F.linear(hidden_states, lm_head.weight)
-
-    monkeypatch.setattr(sglang_model, "LogitsProcessor", lambda config: Logits())
-    model = WhisperForConditionalGeneration(tiny_whisper_config()).eval()
-    decoder_layer = model.model.decoder.layers[0]
-    decoder_layer.self_attn.attn = Attention()
-    decoder_layer.encoder_attn.attn = Attention()
-    forward_batch = SimpleNamespace(forward_mode=ForwardMode.DECODE)
-    compile_count = 0
-
-    def record_compile(graph, example_inputs):
-        nonlocal compile_count
-        compile_count += 1
-        return graph.forward
-
-    compiled = torch.compile(model, backend=record_compile, fullgraph=True)
-    input_ids = torch.tensor([1, 2])
-    positions = torch.tensor([0, 1])
-    torch.testing.assert_close(
-        compiled(input_ids, positions, forward_batch),
-        model(input_ids, positions, forward_batch),
-    )
-    decoder_layer.encoder_attn.attn.cached_states.add_(0.5)
-    input_ids.copy_(torch.tensor([3, 4]))
-    positions.add_(1)
-    torch.testing.assert_close(
-        compiled(input_ids, positions, forward_batch),
-        model(input_ids, positions, forward_batch),
-    )
-    assert compile_count == 1
 
 
 def test_whisper_cross_attention_caches_fused_encoder_kv(
