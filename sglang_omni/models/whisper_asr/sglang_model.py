@@ -605,8 +605,6 @@ class WhisperDecoderModel(nn.Module):
         for module in self.modules():
             if isinstance(module, WhisperAMXLinear):
                 module.pack_amx_weights()
-            elif isinstance(module, Conv1dLayer) and hasattr(module, "quant_method"):
-                module.quant_method.process_weights_after_loading(module)
             else:
                 pass
 

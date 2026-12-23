@@ -1,9 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Check Whisper integration with SGLang's CPU Conv1d layer."""
 
-from types import SimpleNamespace
-from unittest.mock import Mock
-
 import pytest
 import sglang.kernels.fused_op as fused_op
 import sglang.srt.layers.conv as sglang_conv
@@ -37,7 +34,7 @@ def test_whisper_encoder_uses_sglang_conv1d_state_dict_layout() -> None:
     assert encoder.state_dict()["conv2.weight"].shape == (64, 64, 3)
 
 
-def test_model_weight_packing_includes_encoder_conv1d(
+def test_model_weight_packing_leaves_conv1d_to_quant_method(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     model = WhisperModel(
@@ -55,20 +52,12 @@ def test_model_weight_packing_includes_encoder_conv1d(
             max_target_positions=16,
         )
     )
-    conv1_pack = Mock()
-    conv2_pack = Mock()
-    model.encoder.conv1.quant_method = SimpleNamespace(
-        process_weights_after_loading=conv1_pack
-    )
-    model.encoder.conv2.quant_method = SimpleNamespace(
-        process_weights_after_loading=conv2_pack
-    )
     monkeypatch.setattr(WhisperAMXLinear, "pack_amx_weights", lambda module: None)
 
     model.pack_amx_weights()
 
-    conv1_pack.assert_called_once_with(model.encoder.conv1)
-    conv2_pack.assert_called_once_with(model.encoder.conv2)
+    assert model.encoder.conv1.weight.dim() == 3
+    assert model.encoder.conv2.weight.dim() == 3
 
 
 def test_whisper_conv1d_native_fallback_remains_differentiable(
