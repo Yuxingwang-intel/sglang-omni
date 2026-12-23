@@ -14,7 +14,9 @@ from typing import Any
 from sglang_omni import platforms
 
 
-def build_on(monkeypatch, device: str) -> dict[str, Any]:
+def build_on(
+    monkeypatch, device: str, *, supports_cpu_graph: bool = False
+) -> dict[str, Any]:
     """Run the shared builder against fakes and return the server-args kwargs."""
     from sglang_omni.scheduling import bootstrap, sglang_backend
     from sglang_omni.scheduling.engine_factory import (
@@ -43,6 +45,7 @@ def build_on(monkeypatch, device: str) -> dict[str, Any]:
             self.model_runner = FakeRunner(server_args)
             self.model_config = SimpleNamespace(is_multimodal=False)
             self.enable_prefill_input_embeds = False
+            self.speculative_worker = None
 
     def fake_build_server_args(
         checkpoint_dir: str, *, context_length: int, **kwargs: Any
@@ -120,7 +123,9 @@ def build_on(monkeypatch, device: str) -> dict[str, Any]:
         def make_scheduler(self, **kwargs: Any) -> Any:
             return SimpleNamespace(kwargs=kwargs)
 
-    Builder().build("model", device=device, gpu_id=2)
+    builder = Builder()
+    builder.supports_cpu_graph = supports_cpu_graph
+    builder.build("model", device=device, gpu_id=2)
     build_kwargs["_events"] = events
     return build_kwargs
 
@@ -133,6 +138,15 @@ def test_cpu_placement_forces_graph_capture_off(monkeypatch):
 
     assert build_kwargs["disable_cuda_graph"] is True
     assert build_kwargs["device"] == "cpu"
+
+
+def test_cpu_graph_capable_builder_preserves_graph_setting(monkeypatch):
+    build_kwargs = build_on(monkeypatch, device="cpu", supports_cpu_graph=True)
+
+    assert build_kwargs["disable_cuda_graph"] is False
+    assert build_kwargs["enable_torch_compile"] is True
+    assert build_kwargs["_defer_capture"] is True
+    assert "init_graphs" in build_kwargs["_events"]
 
 
 def test_cpu_placement_skips_the_capture_phases(monkeypatch):

@@ -520,3 +520,68 @@ def test_timestamp_rows_see_the_drafts_ahead_of_them() -> None:
             apply_timestamp_rules(scores, history + expected_drafts[:position], params)
             expected_targets.append(int(scores.argmax()))
         assert committed[row].tolist() == expected_targets
+
+
+def test_verify_input_builds_intel_amx_extend_metadata() -> None:
+    """WhisperVerifyInput exposes tree_topk=1 so IntelAMXAttnBackend uses the mask-free chain path."""
+    from sglang.srt.layers.attention.intel_amx_backend import IntelAMXAttnBackend
+
+    backend = IntelAMXAttnBackend.__new__(IntelAMXAttnBackend)
+    backend.device = "cpu"
+    verify_input = speculative.WhisperVerifyInput(
+        draft_token=torch.arange(6, dtype=torch.int64),
+        positions=torch.arange(6, dtype=torch.int64),
+        draft_token_num=3,
+        custom_mask=None,
+    )
+    forward_batch = SimpleNamespace(
+        batch_size=2,
+        seq_lens=torch.tensor([4, 7], dtype=torch.int32),
+        forward_mode=ForwardMode.TARGET_VERIFY,
+        spec_info=verify_input,
+    )
+
+    seq_lens, extend_seq_lens, extend_start_loc, tree_mask = (
+        backend._build_extend_metadata(  # noqa: leading-underscore  # upstream name
+            forward_batch
+        )
+    )
+    assert verify_input.tree_topk == 1
+    assert seq_lens.tolist() == [7, 10]
+    assert extend_seq_lens.tolist() == [3, 3]
+    assert extend_start_loc.tolist() == [0, 3]
+    assert tree_mask is None
+
+
+def test_cpu_speculative_worker_skips_flashinfer_and_cuda_graphs(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    worker = speculative.WhisperSpeculativeWorker.__new__(
+        speculative.WhisperSpeculativeWorker
+    )
+    worker.device = "cpu"
+    worker._target_worker = (
+        SimpleNamespace(  # noqa: leading-underscore  # upstream name
+            model_runner=SimpleNamespace(attn_backend=SimpleNamespace()),
+            init_attention_backends=Mock(),
+        )
+    )
+    draft_init_graphs = Mock()
+    worker._draft_worker = SimpleNamespace(  # noqa: leading-underscore  # upstream name
+        init_attention_backends=Mock(),
+        init_cuda_graphs=draft_init_graphs,
+    )
+    worker.draft_runner = SimpleNamespace(
+        attn_backend=SimpleNamespace(),
+        decode_cuda_graph_runner=object(),
+        kv_cache_dtype=torch.bfloat16,
+        dtype=torch.bfloat16,
+    )
+    worker.speculative_num_steps = 4
+
+    monkeypatch.setattr(speculative, "wrap_call_begin_forward", pytest.fail)
+    monkeypatch.setattr(torch.cuda, "mem_get_info", pytest.fail)
+
+    worker.init_attention_backends()
+    worker.init_cuda_graphs()
+    draft_init_graphs.assert_called_once_with()

@@ -5,13 +5,13 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
-import torch
-import torch.nn.functional as F
-from transformers import WhisperConfig
-
 import sglang.kernels.fused_op as fused_op
 import sglang.srt.layers.conv as sglang_conv
+import torch
+import torch.nn.functional as F
 from sglang.srt.utils import cpu_has_amx_support
+from transformers import WhisperConfig
+
 from sglang_omni.models.whisper_asr.sglang_model import (
     WhisperAMXLinear,
     WhisperEncoder,
@@ -109,6 +109,7 @@ def test_whisper_encoder_amx_conv1d_matches_native(
                 convolution.quant_method.process_weights_after_loading(convolution)
                 assert convolution.use_intel_amx_backend
 
+            monkeypatch.setattr(encoder.conv2, "forward_cpu", pytest.fail)
             actual = encoder(features)
             tolerance = 2e-3 if dtype == torch.float16 else 1e-2
             torch.testing.assert_close(actual, expected, rtol=tolerance, atol=tolerance)

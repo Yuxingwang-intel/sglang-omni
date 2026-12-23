@@ -38,6 +38,10 @@ sgl-omni serve \
 
 For Intel XPU installation and launch, see the [Whisper XPU recipe](../other_platforms/installation_xpu.md#whisper-asr-speech-to-text-single-xpu).
 
+## CPU Decode Graph
+
+On CPU, Whisper runs eagerly by default. To enable SGLang's compiled decode graph when the SGLang runtime and Intel AMX attention backend support it, set `stages.asr.engine.enable_torch_compile: true` in the pipeline configuration (or pass `--asr.engine.enable_torch_compile true`). The graph reuses the cached encoder states during decoder generation; audio encoding and encoder-decoder prefill remain eager. SGLang falls back to eager decoding when the selected attention backend or request is not eligible. Graph compilation adds startup time and memory overhead. When standalone speculative decoding is enabled on CPU (`speculative_algorithm: STANDALONE` with the `intel_amx` attention backend), CPU decode graph compilation is automatically disabled.
+
 ## Encoder CUDA Graph
 
 The encoder CUDA Graph is enabled by default. With pre-LM encoding (the default), capture buckets follow `pre_lm_max_batch_size` (8), so batches **1/2/4/8** are captured. `request_build_max_workers` defaults to 8, matching Qwen3-ASR and Fun-ASR. When `enable_pre_lm_encoder` is false, buckets follow the atomic prefill budget (`6144 // 1500 = 4`). To use eager encoder execution, override the pipeline configuration:
